@@ -1,0 +1,30 @@
+[Unit]
+Description=ApolloFish Gate (BasicAuth + gzip + micro-cache)
+After=network-online.target apollofish.service
+Wants=apollofish.service
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/apollofish
+# 密码建议只放环境文件（chmod 600），不要写在 ExecStart 里
+EnvironmentFile=/etc/apollofish/gate.env
+
+# 生产建议：:443 + 证书。没有证书就先 :8080，并在前面再套 nginx/caddy 做 TLS。
+ExecStart=/opt/apollofish/apollofish-gate-linux \
+    -listen :443 \
+    -upstream http://127.0.0.1:18080 \
+    -user admin \
+    -tls-cert /etc/ssl/apollo.crt \
+    -tls-key  /etc/ssl/apollo.key \
+    -cache 20s \
+    -limit 2000
+
+# 纯 HTTP 调试用（BasicAuth 会明文传输，只在内网/临时使用）：
+# ExecStart=/opt/apollofish/apollofish-gate-linux -listen :8080 -upstream http://127.0.0.1:18080 -user admin
+
+Restart=on-failure
+RestartSec=3
+LimitNOFILE=65535
+
+[Install]
+WantedBy=multi-user.target

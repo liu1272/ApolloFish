@@ -1,0 +1,21 @@
+# Deployment binaries/archives -> published via GitHub Releases
+/ApolloFish_v1.0.10_linux_amd64
+/ApolloFish_v1.0.10_linux_amd64.patched
+/ApolloFish_v1.0.10_linux_amd64_fixed
+/ApolloFish_v1.0.10_windows_amd64.exe
+/ApolloFish_v1.0.10_windows_amd64.exe.patched
+/ApolloFish_v1.0.10_windows_amd64_fixed.exe
+/RELEASE/
+/DEMO/
+/DEMO-NOLIC/
+/GATE/apollofish-gate-linux
+/GATE/apollofish-gate.exe
+/GATE/gate.err.log
+/GATE/gate.out.log
+
+# IDA database (>100MB, not uploadable)
+ANALYSIS/ida/
+
+# Python bytecode
+__pycache__/
+*.pyc

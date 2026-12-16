@@ -1,0 +1,11 @@
+# 后台面板设置
+# 后台路径: http://127.0.0.1:{panel.port}/{panel.path}/
+panel:
+    path: cf3dea0792e78fa927e15ace8591d433
+    port: 18080
+    username: etkab3yk
+    password: bvcbw4rk
+clickpush:
+    wxwork: ""
+    dingding: ""
+    feishu: ""

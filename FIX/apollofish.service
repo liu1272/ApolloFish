@@ -1,0 +1,28 @@
+[Unit]
+Description=ApolloFish Security Drill Platform
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/apollofish
+ExecStart=/opt/apollofish/apollofish
+
+# --- 关键：关掉 gin 的 debug 模式 ---
+# 默认是 debug，每个请求都会往日志写一行，还会打印 [WARNING] 与路由表；
+# release 模式只保留错误输出，可减少 IO 抖动。
+Environment=GIN_MODE=release
+# 日志按需重定向（注意 logrotate，不要让它无限增长把磁盘写满）
+StandardOutput=append:/var/log/apollofish/app.log
+StandardError=append:/var/log/apollofish/err.log
+
+Restart=on-failure
+RestartSec=3
+LimitNOFILE=65535
+
+# 需要写 /etc/hosts（system/addresses 功能）时不要开 ProtectSystem
+#ProtectSystem=strict
+#ReadWritePaths=/opt/apollofish/data /etc/hosts
+
+[Install]
+WantedBy=multi-user.target
